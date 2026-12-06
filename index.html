@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentBrowser · 和智能体一起上网</title>
+<meta name="description" content="AgentBrowser 是一个人机共驾的浏览器理念与交互样例平台：智能体并行阅读网页，每条结论都能回到原文，你随时可以暂停、核对、接管。">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="AgentBrowser · 和智能体一起上网">
+<meta property="og:description" content="智能体替你逛网页，结论和原文放在一起，你随时可以接管。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="AgentBrowser 首页">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-name">AgentBrowser<em>.com</em></span>
+  </a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#why">为什么</a>
+    <a href="#how">设计原则</a>
+    <a href="#demos">样例广场</a>
+    <a href="#compare">设计取舍</a>
+    <a href="#roadmap">路线</a>
+  </nav>
+  <a class="btn btn-small btn-ghost nav-cta" href="https://github.com/iiwww/AgentBrowser.com" target="_blank" rel="noopener">GitHub 源码</a>
+</header>
+
+<main id="top">
+
+  <!-- ===== 首屏：3D ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">AgentBrowser · 人机共驾的浏览器</p>
+        <h1 class="hero-title">你提出问题，<br><em>智能体替你逛完网页</em></h1>
+        <p class="hero-lead">多个智能体并行打开、阅读并整理网页，把结论和原文放在一起。你随时可以暂停、核对、接管——像和一位细心的同事一起上网。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demos">体验交互样例</a>
+          <a class="btn btn-ghost-light" href="#why">了解设计理念</a>
+        </div>
+        <ul class="hero-points" aria-label="产品特点">
+          <li>每条结论都能回到原文</li>
+          <li>不可逆的操作先问你</li>
+          <li>不换浏览器，也能用</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="scene" id="scene" aria-label="可旋转的 3D 浏览器球体，拖动可旋转，滚轮可缩放" role="img">
+          <canvas class="net" id="net" aria-hidden="true"></canvas>
+          <div class="stage" id="stage">
+            <div class="core-wrap" id="coreWrap" aria-hidden="true"><div class="core"></div></div>
+            <div class="ring ring-a" aria-hidden="true"></div>
+            <div class="ring ring-b" aria-hidden="true"></div>
+            <div class="ring ring-c" aria-hidden="true"></div>
+            <div class="wins" id="wins"></div>
+          </div>
+        </div>
+        <div class="stage-hud">
+          <span class="hud-hint" id="hudHint">拖动旋转 · 移动鼠标改变视角 · 滚轮缩放</span>
+          <span class="hud-btns">
+            <button class="hud-btn" id="btnAuto" type="button" aria-pressed="true">自动旋转：开</button>
+            <button class="hud-btn" id="btnReset" type="button">重置视角</button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#why" aria-label="向下浏览">向下探索<span></span></a>
+  </section>
+
+  <!-- ===== 为什么 ===== -->
+  <section class="section section-paper" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">我们的观察</p>
+        <h2>为什么做这件事</h2>
+        <p class="section-lead">过去一年，AI 浏览器很热闹。但要把整个浏览器交给智能体，很多人心里仍然不踏实。我们把公开讨论里反复出现的问题，归纳成四个。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <span class="card-num">01</span>
+          <h3>标签页越开越多，读完的却很少</h3>
+          <p>查一个问题，不知不觉开了十几个标签页，最后只在第一个页面停留了一会儿。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">02</span>
+          <h3>答案很流畅，来源却难核对</h3>
+          <p>智能体给出了结论，但要自己翻很久，才能确认它到底从哪里读来的。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">03</span>
+          <h3>全权代理，让人不放心</h3>
+          <p>安全研究者多次演示：网页里藏着的一句话，就可能让智能体做错事。任务越长，小误差也越容易累积。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">04</span>
+          <h3>换一个浏览器，成本太高</h3>
+          <p>书签、密码、扩展、多年养成的习惯……为了一个新功能换浏览器，多数人迈不出这一步。</p>
+        </article>
+      </div>
+      <div class="statement reveal">
+        <p>于是我们换了一个思路：<strong>不做一个“更聪明的浏览器”，而是做一层可以随时接管、处处可核对的共驾层。</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 设计原则 ===== -->
+  <section class="section section-white" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">设计原则</p>
+        <h2>像和一位好同事一起上网</h2>
+        <p class="section-lead">好的同事做事让人放心：过程透明、有据可查、懂得分寸、关键时刻交还决定权。我们把这种相处方式，写进了四条原则里。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card card-icon reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </span>
+          <h3>看得见</h3>
+          <p>它正在做什么、为什么这么做，都显示在页面和时间线上，不藏在后台。</p>
+        </article>
+        <article class="card card-icon reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+          </span>
+          <h3>回得去</h3>
+          <p>每一条结论都绑定原文位置，点一下就能回到出处，自己判断。</p>
+        </article>
+        <article class="card card-icon reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a2 2 0 1 1 4 0v6"/><path d="M12 11V4a2 2 0 1 1 4 0v7"/><path d="M16 11a2 2 0 1 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3.3 15a2 2 0 0 1 3.2-2.3L8 14"/></svg>
+          </span>
+          <h3>接得住</h3>
+          <p>随时暂停、随时接管。发送、购买、删除这类撤不回的操作，一定先问你。</p>
+        </article>
+        <article class="card card-icon reveal">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>
+          </span>
+          <h3>刚刚好的权限</h3>
+          <p>只是读一读的任务，就在未登录的状态下完成；用不到的权限，一概不给。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 样例广场 ===== -->
+  <section class="section section-paper" id="demos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">样例广场</p>
+        <h2>四个可以直接上手的交互样例</h2>
+        <p class="section-lead">前三个样例，对应上面的三条原则；第四个帮你发现值得深读的话题。样例内置演示数据，无需登录即可体验；接入实时数据的工作正在推进中。</p>
+      </div>
+      <div class="demo-picker" id="demoPicker" role="tablist" aria-label="样例列表"></div>
+      <div class="demo-frame reveal" id="demoFrame">
+        <div class="demo-chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="demo-tabs" id="demoTabs"></span>
+          <span class="demo-url" id="demoUrl">agentbrowser.com</span>
+        </div>
+        <div class="demo-body" id="demoBody" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 设计取舍 ===== -->
+  <section class="section section-white" id="compare">
+    <div class="wrap wrap-narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">设计取舍</p>
+        <h2>和海外同类思路的异同</h2>
+        <p class="section-lead">业界已经有很多有价值的探索。我们不认为谁对谁错，只是把“自主程度”和“结论可核对程度”这两个取舍，摆在了不同的位置。</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">维度</th>
+              <th scope="col" class="hl">AgentBrowser</th>
+              <th scope="col">对话式 AI 浏览器<br><small>如 Comet、Atlas 等</small></th>
+              <th scope="col">浏览器自动化开源库<br><small>如 Browser Use 等</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">交互思路</th><td class="hl">人机共驾：短步骤、多确认、随时接管</td><td>以侧栏对话为主，由智能体代为操作</td><td>面向开发者，由脚本或智能体驱动</td></tr>
+            <tr><th scope="row">结论从哪里来</th><td class="hl">每条结论绑定页面上的原文位置</td><td>多以对话中的引用链接呈现</td><td>由调用方自行处理</td></tr>
+            <tr><th scope="row">人的角色</th><td class="hl">始终在驾驶座上</td><td>下达目标后等待结果，可中途干预</td><td>主要在开发阶段介入</td></tr>
+            <tr><th scope="row">使用门槛</th><td class="hl">叠加在现有浏览器上，不必迁移</td><td>需要更换浏览器</td><td>需要编程基础</td></tr>
+            <tr><th scope="row">当前阶段</th><td class="hl">交互样例</td><td>已有公开产品</td><td>开源可用</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">以上为基于公开资料的概括，仅用于说明设计取舍。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 路线 ===== -->
+  <section class="section section-paper" id="roadmap">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">我们走到哪了</p>
+        <h2>一小步一小步地往前走</h2>
+        <p class="section-lead">我们把长任务拆成一个个可以确认的小步骤，产品的推进也是这样。</p>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="tl-tag tl-now">现在</span>
+          <h3>交互样例平台</h3>
+          <p>观点对照、共驾时间线、语境阅读、话题地图四个样例，零依赖、纯前端，打开即用。</p>
+        </li>
+        <li class="reveal">
+          <span class="tl-tag">接下来</span>
+          <h3>接入真实内容</h3>
+          <p>连接实时搜索与社区问答，让样例里的每张证据卡片，都指向真实的页面。</p>
+        </li>
+        <li class="reveal">
+          <span class="tl-tag">之后</span>
+          <h3>走进你正在用的浏览器</h3>
+          <p>以扩展的形式叠加在现有浏览器上，任务记录保存在本地；再逐步开放插件接口，让更多人一起参与。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 开放 ===== -->
+  <section class="cta-band" id="open">
+    <div class="wrap wrap-narrow reveal">
+      <h2>一起把它做得更好</h2>
+      <p>整个站点用纯 HTML、CSS 和 JavaScript 写成，没有任何框架和依赖。欢迎在 GitHub 上阅读源码、提出想法。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/iiwww/AgentBrowser.com" target="_blank" rel="noopener">在 GitHub 上查看</a>
+        <a class="btn btn-ghost-light" href="#demos">再玩一次样例</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <div>
+      <span class="brand-name">AgentBrowser<em>.com</em></span>
+      <p class="footer-note">和智能体一起上网 · 每条结论都能回到原文</p>
+    </div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="#why">为什么</a>
+      <a href="#demos">样例广场</a>
+      <a href="#roadmap">路线</a>
+      <a href="https://github.com/iiwww/AgentBrowser.com" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="demos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
