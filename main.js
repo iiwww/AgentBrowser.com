@@ -22,11 +22,11 @@
   var GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
   var PALETTE = [
-    { c: "#5b8cff", tag: "阅读中" },
-    { c: "#ff7a59", tag: "待确认" },
+    { c: "#5b8cff", tag: "读询盘" },
+    { c: "#ff7a59", tag: "待你确认" },
     { c: "#2ec4a0", tag: "已摘录" },
-    { c: "#f5b544", tag: "对照中" },
-    { c: "#9b7bff", tag: "已归档" }
+    { c: "#f5b544", tag: "核对中" },
+    { c: "#9b7bff", tag: "已生成草稿" }
   ];
 
   // 窗口卡片：斐波那契球面分布，法线朝外
